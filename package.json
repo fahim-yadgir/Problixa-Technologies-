@@ -1,0 +1,7 @@
+{
+  "name": "problixa",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": { "next": "^15", "react": "^19", "react-dom": "^19", "framer-motion": "^12", "lucide-react": "^0.468.0" },
+  "devDependencies": { "tailwindcss": "^4", "@tailwindcss/postcss": "^4" }
+}

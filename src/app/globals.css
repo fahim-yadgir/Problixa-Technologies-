@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5F1E9;
+  --color-beige: #E8DFD1;
+  --color-ink: #292B29;
+  --color-clay: #B97655;
+  --color-sage: #899184;
+  --color-stone: #A49C90;
+  --color-peach: #F1D3BF;
+  --color-mist: #D8DDD1;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body), sans-serif; }
+h1, h2, h3 { font-family: var(--font-head), sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5; }
+  .btn, .btn-line { @apply inline-block rounded-full border border-clay px-6 py-3 font-semibold text-ink; background-repeat: no-repeat; transition: background-size .35s ease; }
+  /* Light peach button: sage fills from the left */
+  .btn { background-color: var(--color-peach); background-image: linear-gradient(var(--color-mist), var(--color-mist)); background-position: left; background-size: 0% 100%; }
+  .btn:hover:not(:disabled), .btn:focus-visible { background-size: 100% 100%; }
+  /* Outline button: peach rises from the bottom */
+  .btn-line { background-color: var(--color-cream); background-image: linear-gradient(var(--color-peach), var(--color-peach)); background-position: bottom; background-size: 100% 0%; }
+  .btn-line:hover, .btn-line:focus-visible { background-size: 100% 100%; }
+  /* Fill for rows and cards */
+  .fill { background: linear-gradient(var(--color-peach), var(--color-peach)) left / 0% 100% no-repeat; transition: background-size .45s ease; }
+  .fill:hover { background-size: 100% 100%; }
+}
+
+article:hover { background-color: var(--color-beige); }
+nav a:not(.btn) { background: linear-gradient(var(--color-clay), var(--color-clay)) left bottom / 0 2px no-repeat; transition: background-size .25s; }
+nav a:not(.btn):hover { background-size: 100% 2px; }
+.page-in, .menu-in { animation: rise .5s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Animated background lines */
+.drift { animation: drift 30s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+
+/* Grid background and mobile fixes */
+.grid-bg { background-image: linear-gradient(#e3dacb 1px, transparent 1px), linear-gradient(90deg, #e3dacb 1px, transparent 1px); background-size: 48px 48px; }
+.cell { opacity: 0; animation: blink 7s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 1; } }
+body { overflow-wrap: break-word; }
+img { max-width: 100%; }
+@media (max-width: 640px) { .btn, .btn-line { width: 100%; text-align: center; } }
+
+/* Tap effects: the same colour fill when pressed on phones */
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+.btn:active:not(:disabled), .btn-line:active, .fill:active { background-size: 100% 100%; }
+article:active { background-color: var(--color-beige); }
+.tile { transition: transform .15s, border-color .15s; }
+.tile:active { transform: scale(.95); border-color: var(--color-clay); }
+@media (hover: none) {
+  .btn, .btn-line, .fill { transition-duration: .15s; }
+}
