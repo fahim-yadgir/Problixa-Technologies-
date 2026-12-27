@@ -1,6 +1,11 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/(public)/about/page": "app/(public)/about/page.js",
+  "/(public)/contact/page": "app/(public)/contact/page.js",
   "/(public)/page": "app/(public)/page.js",
-  "/(public)/products/[slug]/page": "app/(public)/products/[slug]/page.js",
+  "/(public)/portfolio/page": "app/(public)/portfolio/page.js",
+  "/(public)/products/page": "app/(public)/products/page.js",
   "/(public)/services/page": "app/(public)/services/page.js",
-  "/(public)/contact/page": "app/(public)/contact/page.js"
+  "/(public)/portfolio/[slug]/page": "app/(public)/portfolio/[slug]/page.js",
+  "/(public)/products/[slug]/page": "app/(public)/products/[slug]/page.js"
 }
